@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RIVO | Official Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-main: #080808;
+      --card-bg: #121214;
+      --accent: #00f2fe;
+      --accent-glow: rgba(0, 242, 254, 0.25);
+      --text: #ffffff;
+      --text-muted: #8e8e93;
+      --border: #222226;
+      --danger: #ff453a;
+      --success: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg-main); color: var(--text); padding-bottom: 20px; overflow-x: hidden; }
+
+    /* Promo Bar */
+    .promo-bar {
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #000; font-weight: 800; font-size: 0.75rem;
+      text-align: center; padding: 6px 10px; letter-spacing: 0.5px;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0;
+      background: rgba(8, 8, 8, 0.85); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 6%; border-bottom: 1px solid var(--border); z-index: 100;
+    }
+    .brand-logo { font-size: 1.6rem; font-weight: 900; letter-spacing: 3px; color: var(--text); text-transform: uppercase; }
+    .brand-logo span { color: var(--accent); }
+    .cart-trigger { position: relative; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+    .cart-badge {
+      position: absolute; top: -6px; left: -8px;
+      background: var(--accent); color: #000; font-weight: 900; font-size: 0.7rem;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed; bottom: 20px; left: 20px;
+      background: var(--success); color: #fff; width: 55px; height: 55px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; z-index: 999; box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+      text-decoration: none; transition: transform 0.2s;
+    }
+    .wa-float:active { transform: scale(0.9); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 30px 20px 10px; }
+    .hero h1 { font-size: 2rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 6px; }
+    .hero p { color: var(--text-muted); font-size: 0.85rem; }
+
+    /* Search & Filters */
+    .filter-section { max-width: 600px; margin: 15px auto; padding: 0 5%; display: flex; flex-direction: column; gap: 10px; }
+    .search-input {
+      background: var(--card-bg); border: 1px solid var(--border);
+      color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 0.85rem;
+      outline: none; width: 100%; transition: 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .categories { display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding-bottom: 5px; }
+    .cat-btn {
+      background: var(--card-bg); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 6px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s;
+    }
+    .cat-btn.active { background: var(--text); color: #000; font-weight: 800; border-color: var(--text); }
+
+    /* Size Guide Link */
+    .size-guide-btn {
+      display: block; margin: 10px auto 15px; background: none; border: none;
+      color: var(--accent); font-size: 0.8rem; font-weight: 700; cursor: pointer; text-decoration: underline;
+    }
+
+    /* Grid & Cards */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; padding: 10px 5%; max-width: 1200px; margin: 0 auto;
+    }
+    .product-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .badge {
+      position: absolute; top: 22px; right: 22px;
+      background: rgba(0,0,0,0.75); color: var(--accent);
+      border: 1px solid var(--accent); padding: 2px 8px;
+      border-radius: 6px; font-size: 0.7rem; font-weight: 800; z-index: 2;
+    }
+    .stock-tag {
+      font-size: 0.7rem; color: #ff9500; font-weight: 800; margin-top: 4px; display: flex; align-items: center; gap: 4px;
+    }
+    .product-img {
+      width: 100%; height: 260px; object-fit: cover;
+      border-radius: 12px; background: #1a1a1a; margin-bottom: 12px;
+    }
+    .product-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .price-box { display: flex; align-items: center; gap: 8px; }
+    .current-price { color: var(--accent); font-size: 1.1rem; font-weight: 900; }
+
+    /* Selector Controls */
+    .selector-label { font-size: 0.75rem; color: var(--text-muted); margin: 8px 0 4px; font-weight: 600; }
+    .option-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: #1a1a1e; border: 1px solid var(--border);
+      color: var(--text); padding: 5px 12px; border-radius: 8px;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .pill.selected { background: var(--accent); color: #000; border-color: var(--accent); }
+
+    .add-btn {
+      width: 100%; background: var(--text); color: #000;
+      border: none; padding: 12px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 900; cursor: pointer;
+      margin-top: 14px; transition: 0.2s;
+    }
+    .add-btn:active { transform: scale(0.98); }
+
+    /* Trust Guarantee Badges inside Card */
+    .trust-features {
+      display: flex; justify-content: space-between; gap: 4px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .trust-item { text-align: center; flex: 1; }
+    .trust-item i { color: var(--accent); font-size: 0.85rem; margin-bottom: 2px; }
+    .trust-item p { font-size: 0.62rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Reviews Button Trigger Section */
+    .reviews-trigger-section {
+      text-align: center; margin: 40px auto 10px; padding: 0 5%; max-width: 600px;
+    }
+    .reviews-trigger-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #18181c 0%, #121214 100%);
+      border: 1px solid var(--accent);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px var(--accent-glow);
+      transition: all 0.3s ease;
+    }
+    .reviews-trigger-btn:active { transform: scale(0.98); }
+    .reviews-trigger-btn i { color: var(--accent); font-size: 1.2rem; }
+
+    /* Cart Drawer */
+    .cart-drawer {
+      position: fixed; top: 0; right: -100%; width: 100%; max-width: 420px;
+      height: 100vh; background: #0d0d0f; border-left: 1px solid var(--border);
+      z-index: 1000; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; padding: 20px 16px;
+    }
+    .cart-drawer.active { right: 0; }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .cart-header h2 { font-size: 1.2rem; font-weight: 900; }
+    .close-btn { background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+
+    /* Free Shipping Progress Widget */
+    .free-shipping-box {
+      background: #18181c; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin-top: 12px; font-size: 0.78rem; text-align: center;
+    }
+    .progress-bar-bg { background: #222; height: 6px; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+    .progress-bar-fill { background: var(--accent); height: 100%; width: 0%; transition: width 0.4s ease; }
+
+    /* Scrollable Cart Body */
+    .cart-body {
+      flex: 1; overflow-y: auto; margin-top: 12px; display: flex; flex-direction: column; gap: 12px;
+      padding-left: 5px; padding-bottom: 80px; -webkit-overflow-scrolling: touch;
+    }
+    .cart-items-wrapper { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+    .cart-item {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .item-details h4 { font-size: 0.85rem; font-weight: 800; }
+    .item-details p { font-size: 0.75rem; color: var(--text-muted); }
+    .item-price { color: var(--accent); font-weight: 800; font-size: 0.85rem; margin-top: 2px; }
+    
+    /* Quantity Controls */
+    .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-btn {
+      background: #222; border: 1px solid var(--border); color: #fff;
+      width: 24px; height: 24px; border-radius: 6px; cursor: pointer;
+      font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .qty-num { font-size: 0.8rem; font-weight: 800; }
+    .remove-item { background: none; border: none; color: var(--danger); font-size: 1rem; cursor: pointer; padding: 5px; }
+
+    /* Payment Box */
+    .payment-box {
+      background: #18181c; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; margin-top: 10px;
+    }
+    .payment-title { font-size: 0.8rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .pay-option { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; cursor: pointer; }
+    .pay-option input { accent-color: var(--accent); cursor: pointer; }
+    .pay-notice { font-size: 0.7rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+
+    .cart-checkout-section { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .total-row { display: flex; justify-content: space-between; font-weight: 900; font-size: 1.1rem; }
+    
+    /* Input Styling */
+    .form-input {
+      background: #18181c; border: 1.5px solid #2a2a30;
+      color: #ffffff; padding: 12px 14px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; outline: none; width: 100%; transition: all 0.2s ease;
+    }
+    .form-input::placeholder { color: #66666e; font-size: 0.85rem; }
+    .form-input:focus { border-color: var(--accent); background: #202028; box-shadow: 0 0 10px var(--accent-glow); }
+    textarea.form-input { resize: none; height: 60px; }
+
+    .wa-checkout-btn {
+      background: var(--success); color: #fff; border: none;
+      padding: 14px; border-radius: 10px; font-weight: 900;
+      font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 5px;
+    }
+
+    /* Modals Base */
+    .modal-overlay {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index:2000; display:none;
+      align-items:center; justify-content:center; padding:20px;
+    }
+    .modal-overlay.active { display:flex; }
+    .modal-card {
+      background: var(--card-bg); border:1px solid var(--border);
+      border-radius:16px; padding:20px; width:100%; max-width:450px;
+      max-height: 85vh; overflow-y: auto;
+    }
+    .modal-card h3 { font-size: 1.1rem; font-weight: 900; }
+    
+    .size-table { width:100%; border-collapse: collapse; text-align:center; font-size:0.8rem; margin-top:10px; }
+    .size-table th, .size-table td { border: 1px solid var(--border); padding:8px; }
+    .size-table th { background:#1f1f24; color:var(--accent); }
+
+    /* Footer */
+    footer {
+      background: #050507; border-top: 1px solid var(--border);
+      margin-top: 60px; padding: 40px 6% 20px; text-align: center;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px; max-width: 1100px; margin: 0 auto 30px; text-align: right;
+    }
+    .footer-col h4 { color: var(--accent); font-size: 0.95rem; margin-bottom: 10px; font-weight: 800; }
+    .footer-col p, .footer-col li { color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; list-style: none; }
+    .footer-bottom { border-top: 1px solid #1a1a1e; padding-top: 20px; color: #555; font-size: 0.75rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 50%; transform: translateX(50%) translateY(100px);
+      background: var(--accent); color: #000; font-weight: 900; padding: 10px 20px;
+      border-radius: 30px; font-size: 0.85rem; transition: 0.3s; z-index: 3000; opacity: 0;
+    }
+    .toast.show { transform: translateX(50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="promo-bar">⚡ شحن مجاني للطلبات أكثر من 1500 ج.م | خامات قطن 100%</div>
+
+  <header>
+    <div class="brand-logo">RIVO<span>.</span></div>
+    <button class="cart-trigger" onclick="toggleCart()">
+      🛒 <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>RIVO STREETWEAR</h1>
+    <p>التشكيلة العالمية العصرية 2026 — للجنسين</p>
+  </section>
+
+  <!-- Search & Category Filters -->
+  <div class="filter-section">
+    <input type="text" class="search-input" id="search-box" placeholder="🔎 بحث باسم المنتج..." onkeyup="filterProducts()">
+    <div class="categories">
+      <button class="cat-btn active" onclick="filterCategory('all', this)">الكل</button>
+      <button class="cat-btn" onclick="filterCategory('male', this)">رجالي</button>
+      <button class="cat-btn" onclick="filterCategory('female', this)">حريمي</button>
+    </div>
+  </div>
+
+  <button class="size-guide-btn" onclick="toggleSizeGuide()">📐 جدول المقاسات لتحديد مقاسك المناسب</button>
+
+  <!-- Products Grid -->
+  <section class="products-grid">
+
+    <!-- منتج 1 (ولادي) -->
+    <div class="product-card" data-cat="male" data-name="oversized heavyweight tee">
+      <span class="badge">MALE</span>
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500" class="product-img" alt="Product">
+      <div class="product-info">
+        <div class="product-title">Oversized Heavyweight Tee</div>
+        <p style="color:var(--text-muted); font-size: 0.75rem; margin-bottom: 4px;">قصة مريحة جداً (Oversized) بخامة قطن 100% ثقيلة الوزن تناسب الإطلالات اليومية.</p>
+        <div class="stock-tag">🔥 متبقي 3 قطع فقط بهذا المقاس</div>
+        <div class="price-box" style="margin-top:6px;">
+          <span class="current-price">650 ج.م</span>
+        </div>
+        <div class="selector-label">اللون:</div>
+        <div class="option-pills" id="colors-p1">
+          <button class="pill selected" onclick="selectOption('colors-p1', this)">أسود</button>
+          <button class="pill" onclick="selectOption('colors-p1', this)">رمادي</button>
+        </div>
+        <div class="selector-label">المقاس:</div>
+        <div class="option-pills" id="sizes-p1">
+          <button class="pill selected" onclick="selectOption('sizes-p1', this)">M</button>
+          <button class="pill" onclick="selectOption('sizes-p1', this)">L</button>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addToCart('Oversized Heavyweight Tee (Male)', 650, 'colors-p1', 'sizes-p1')">إضافة للسلة 🛒</button>
+      
+      <div class="trust-features">
+        <div class="trust-item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <p>معاينة بالكامل</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-arrow-rotate-left"></i>
+          <p>استبدال 14 يوم</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <p>قطن 100%</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- منتج 2 (ولادي) -->
+    <div class="product-card" data-cat="male" data-name="urban cargo pants">
+      <span class="badge">MALE</span>
+      <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500" class="product-img" alt="Product">
+      <div class="product-info">
+        <div class="product-title">Urban Cargo Pants</div>
+        <p style="color:var(--text-muted); font-size: 0.75rem; margin-bottom: 4px;">بنطلون كارجو بتصميم عصري وجيوب جانبية متعددة، قماش متين يتحمل الحركة.</p>
+        <div class="stock-tag">⚡ الأكثر مبيعاً هذا الأسبوع</div>
+        <div class="price-box" style="margin-top:6px;">
+          <span class="current-price">850 ج.م</span>
+        </div>
+        <div class="selector-label">اللون:</div>
+        <div class="option-pills" id="colors-p2">
+          <button class="pill selected" onclick="selectOption('colors-p2', this)">زيتي</button>
+          <button class="pill" onclick="selectOption('colors-p2', this)">بيج</button>
+        </div>
+        <div class="selector-label">المقاس:</div>
+        <div class="option-pills" id="sizes-p2">
+          <button class="pill selected" onclick="selectOption('sizes-p2', this)">32</button>
+          <button class="pill" onclick="selectOption('sizes-p2', this)">34</button>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addToCart('Urban Cargo Pants (Male)', 850, 'colors-p2', 'sizes-p2')">إضافة للسلة 🛒</button>
+      
+      <div class="trust-features">
+        <div class="trust-item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <p>معاينة بالكامل</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-arrow-rotate-left"></i>
+          <p>استبدال 14 يوم</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <p>خامة ممتازة</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- منتج 3 (بناتي) -->
+    <div class="product-card" data-cat="female" data-name="relaxed cropped hoodie">
+      <span class="badge">FEMALE</span>
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" class="product-img" alt="Product">
+      <div class="product-info">
+        <div class="product-title">Relaxed Cropped Hoodie</div>
+        <p style="color:var(--text-muted); font-size: 0.75rem; margin-bottom: 4px;">هودي بستايل قصير (Crop) وقصة واسعة، مثالي للستايلات الكاجوال والمريحة.</p>
+        <div class="stock-tag">🔥 متبقي قطعتين فقط</div>
+        <div class="price-box" style="margin-top:6px;">
+          <span class="current-price">750 ج.م</span>
+        </div>
+        <div class="selector-label">اللون:</div>
+        <div class="option-pills" id="colors-p3">
+          <button class="pill selected" onclick="selectOption('colors-p3', this)">أبيض</button>
+          <button class="pill" onclick="selectOption('colors-p3', this)">موف</button>
+        </div>
+        <div class="selector-label">المقاس:</div>
+        <div class="option-pills" id="sizes-p3">
+          <button class="pill selected" onclick="selectOption('sizes-p3', this)">S</button>
+          <button class="pill" onclick="selectOption('sizes-p3', this)">M</button>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addToCart('Relaxed Cropped Hoodie (Female)', 750, 'colors-p3', 'sizes-p3')">إضافة للسلة 🛒</button>
+      
+      <div class="trust-features">
+        <div class="trust-item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <p>معاينة بالكامل</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-arrow-rotate-left"></i>
+          <p>استبدال 14 يوم</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <p>قطن 100%</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- منتج 4 (بناتي) -->
+    <div class="product-card" data-cat="female" data-name="high-waist legging">
+      <span class="badge">FEMALE</span>
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539caffe5?w=500" class="product-img" alt="Product">
+      <div class="product-info">
+        <div class="product-title">High-Waist Legging</div>
+        <p style="color:var(--text-muted); font-size: 0.75rem; margin-bottom: 4px;">ليجنز بخصر عالي يمنحكِ قواماً متناسقاً وراحة فائقة أثناء الحركة اليومية.</p>
+        <div class="stock-tag">⚡ طلبات متكررة بكثرة</div>
+        <div class="price-box" style="margin-top:6px;">
+          <span class="current-price">450 ج.م</span>
+        </div>
+        <div class="selector-label">اللون:</div>
+        <div class="option-pills" id="colors-p4">
+          <button class="pill selected" onclick="selectOption('colors-p4', this)">أسود</button>
+          <button class="pill" onclick="selectOption('colors-p4', this)">كحلي</button>
+        </div>
+        <div class="selector-label">المقاس:</div>
+        <div class="option-pills" id="sizes-p4">
+          <button class="pill selected" onclick="selectOption('sizes-p4', this)">S</button>
+          <button class="pill" onclick="selectOption('sizes-p4', this)">M</button>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addToCart('High-Waist Legging (Female)', 450, 'colors-p4', 'sizes-p4')">إضافة للسلة 🛒</button>
+      
+      <div class="trust-features">
+        <div class="trust-item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <p>معاينة بالكامل</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-arrow-rotate-left"></i>
+          <p>استبدال 14 يوم</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <p>خامة مرنة</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Button Trigger for Reviews Modal -->
+  <div class="reviews-trigger-section">
+    <button class="reviews-trigger-btn" onclick="toggleReviewsModal()">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>شاهد آراء وتجارب العملاء بالصور 📸</span>
+    </button>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>سلة الشراء</h2>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="free-shipping-box">
+      <div id="free-shipping-text">أضف منتجات بقيمة 1500 ج.م للحصول على شحن مجاني</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="shipping-progress"></div>
+      </div>
+    </div>
+
+    <div class="cart-body">
+      <div class="cart-items-wrapper" id="cart-items"></div>
+
+      <!-- Payment Methods -->
+      <div class="payment-box">
+        <div class="payment-title">💳 طريقة الدفع المناسبة:</div>
+        <label class="pay-option">
+          <input type="radio" name="pay_method" value="الدفع عند الاستلام (كاش)" checked>
+          <span>الدفع عند الاستلام (كاش)</span>
+        </label>
+        <label class="pay-option">
+          <input type="radio" name="pay_method" value="فودافون كاش (01024139915)">
+          <span>فودافون كاش (01024139915)</span>
+        </label>
+        <label class="pay-option">
+          <input type="radio" name="pay_method" value="إنستا باي (01115387842)">
+          <span>إنستا باي InstaPay (01115387842)</span>
+        </label>
+        <div class="pay-notice">⚡ عند اختيار فودافون كاش أو إنستا باي، يرجى إرفاق صورة تحويل المبلغ (Screen Shot) عند تأكيد المحادثة على الواتساب.</div>
+      </div>
+
+      <div class="cart-checkout-section">
+        <div style="font-size:0.85rem; display:flex; flex-direction:column; gap:4px; margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
+            <span>إجمالي المنتجات:</span>
+            <span id="sub-total">0 ج.م</span>
+          </div>
+          <div id="discount-row" style="display:none; justify-content:space-between; color:var(--success);">
+            <span>قيمة الخصم:</span>
+            <span id="discount-amount">0 ج.م</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
+            <span>مصاريف الشحن:</span>
+            <span id="shipping-cost">0 ج.م</span>
+          </div>
+          <div class="total-row" style="border-top: 1px dashed var(--border); padding-top: 6px; margin-top: 4px;">
+            <span>الإجمالي الكلي:</span>
+            <span id="cart-total" style="color:var(--accent);">0 ج.م</span>
+          </div>
+        </div>
+
+        <input type="text" id="cust-name" class="form-input" placeholder="الاسم بالكامل">
+        <input type="tel" id="cust-phone" class="form-input" placeholder="رقم الموبايل">
+        
+        <select id="cust-city" class="form-input" onchange="updateCartUI()" style="cursor:pointer;">
+          <option value="">-- اختر المحافظة لحساب الشحن --</option>
+          <option value="الإسكندرية">الإسكندرية</option>
+          <option value="القاهرة">القاهرة</option>
+          <option value="الجيزة">الجيزة</option>
+          <option value="القليوبية">القليوبية</option>
+          <option value="البحيرة">البحيرة</option>
+          <option value="الغربية">الغربية</option>
+          <option value="المنوفية">المنوفية</option>
+          <option value="الشرقية">الشرقية</option>
+          <option value="الدقهلية">الدقهلية</option>
+          <option value="كفر الشيخ">كفر الشيخ</option>
+          <option value="دمياط">دمياط</option>
+          <option value="بورسعيد">بورسعيد</option>
+          <option value="الإسماعيلية">الإسماعيلية</option>
+          <option value="السويس">السويس</option>
+          <option value="الفيوم">الفيوم</option>
+          <option value="بني سويف">بني سويف</option>
+          <option value="المنيا">المنيا</option>
+          <option value="أسيوط">أسيوط</option>
+          <option value="سوهاج">سوهاج</option>
+          <option value="قنا">قنا</option>
+          <option value="الأقصر">الأقصر</option>
+          <option value="أسوان">أسوان</option>
+          <option value="مطروح">مطروح</option>
+          <option value="البحر الأحمر">البحر الأحمر</option>
+        </select>
+
+        <input type="text" id="cust-district" class="form-input" placeholder="اسم المنطقة / الحي">
+        <input type="text" id="cust-street" class="form-input" placeholder="اسم الشارع">
+        <input type="text" id="cust-building" class="form-input" placeholder="رقم العمارة / الشقة / الدور">
+        <input type="text" id="cust-landmark" class="form-input" placeholder="علامة مميزة (أقرب مسجد / محل)">
+        
+        <input type="text" id="promo-code" class="form-input" placeholder="كود الخصم (جرب: RIVO10)" oninput="updateCartUI()">
+        <textarea id="cust-notes" class="form-input" placeholder="ملاحظات إضافية للمندوب..."></textarea>
+
+        <button class="wa-checkout-btn" onclick="checkoutWhatsApp()">
+          تأكيد الطلب عبر الواتساب 💬
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/201024139915" class="wa-float" target="_blank" title="تواصل معنا مباشر">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Modal 1: Size Guide Modal -->
+  <div class="modal-overlay" id="size-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>جدول مقاسات RIVO (بالسم)</h3>
+        <button class="close-btn" onclick="toggleSizeGuide()">✕</button>
+      </div>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>المقاس</th>
+            <th>العرض (Width)</th>
+            <th>الطول (Length)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M</td><td>56 سم</td><td>70 سم</td></tr>
+          <tr><td>L</td><td>58 سم</td><td>72 سم</td></tr>
+          <tr><td>XL</td><td>60 سم</td><td>74 سم</td></tr>
+          <tr><td>XXL</td><td>62 سم</td><td>76 سم</td></tr>
+        </tbody>
+      </table>
+      <button class="add-btn" style="margin-top:15px;" onclick="toggleSizeGuide()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Customer Reviews Screenshots Modal -->
+  <div class="modal-overlay" id="reviews-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>آراء عملائنا وتجارب الاستلام 📸</h3>
+        <button class="close-btn" onclick="toggleReviewsModal()">✕</button>
+      </div>
+      
+      <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:15px;">
+        نعرض لكم جزءاً من محادثات وآراء عملائنا الحقيقيين عند استلام أوردرات RIVO:
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <img src="https://via.placeholder.com/400x550/18181c/00f2fe?text=رأي+العميل+الأول" alt="رأي عميل" style="width:100%; border-radius:12px; border:1px solid var(--border);">
+        <img src="https://via.placeholder.com/400x550/18181c/00f2fe?text=رأي+العميل+الثاني" alt="رأي عميل" style="width:100%; border-radius:12px; border:1px solid var(--border);">
+      </div>
+
+      <button class="add-btn" style="margin-top:15px;" onclick="toggleReviewsModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>عن RIVO</h4>
+        <p>براند مصري عصري يهدف لتقديم أفضل تصميمات ملابس الشارع (Streetwear) بخامات عالية الجودة وقصات عالمية.</p>
+      </div>
+      <div class="footer-col">
+        <h4>خدمة العملاء</h4>
+        <ul>
+          <li>سياسة الاستبدال والاسترجاع (خلال 14 يوم)</li>
+          <li>المعاينة عند الاستلام متاحة مع المندوب</li>
+          <li>الشحن لجميع محافظات مصر</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <p>واتساب: 01024139915</p>
+        <p>فودافون كاش: 01024139915</p>
+        <p>إنستا باي: 01115387842</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 RIVO STORE. جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">تمت الإضافة للسلة بنجاح ⚡</div>
+
+  <script>
+    var PHONE_NUMBER = "201024139915";
+    var FREE_SHIPPING_LIMIT = 1500;
+
+    var SHIPPING_RATES = {
+      "الإسكندرية": 40, "القاهرة": 50, "الجيزة": 50, "القليوبية": 50,
+      "البحيرة": 55, "الغربية": 55, "المنوفية": 55, "الشرقية": 55,
+      "الدقهلية": 55, "كفر الشيخ": 55, "دمياط": 60, "بورسعيد": 60,
+      "الإسماعيلية": 60, "السويس": 60, "الفيوم": 65, "بني سويف": 65,
+      "المنيا": 70, "أسيوط": 75, "سوهاج": 75, "قنا": 80,
+      "الأقصر": 80, "أسوان": 85, "مطروح": 75, "البحر الأحمر": 90
+    };
+
+    // استرجاع السلة من الـ LocalStorage إن وجدت
+    var cart = JSON.parse(localStorage.getItem('rivo_cart')) || [];
+    var currentCategory = 'all';
+
+    // تحديث الواجهة تلقائياً عند فتح الصفحة
+    window.onload = function() {
+      updateCartUI();
+    };
+
+    function selectOption(groupId, element) {
+      var parent = document.getElementById(groupId);
+      var pills = parent.querySelectorAll('.pill');
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].classList.remove('selected');
+      }
+      element.classList.add('selected');
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('active');
+    }
+
+    function toggleSizeGuide() {
+      document.getElementById('size-modal').classList.toggle('active');
+    }
+
+    function toggleReviewsModal() {
+      document.getElementById('reviews-modal').classList.toggle('active');
+    }
+
+    function showToast() {
+      var toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function() {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    function saveCart() {
+      localStorage.setItem('rivo_cart', JSON.stringify(cart));
+    }
+
+    function addToCart(title, price, colorGroupId, sizeGroupId) {
+      var colorElem = document.querySelector('#' + colorGroupId + ' .pill.selected');
+      var sizeElem = document.querySelector('#' + sizeGroupId + ' .pill.selected');
+
+      var selectedColor = colorElem ? colorElem.innerText : 'افتراضي';
+      var selectedSize = sizeElem ? sizeElem.innerText : 'L';
+
+      var existingIndex = cart.findIndex(function(item) {
+        return item.title === title && item.color === selectedColor && item.size === selectedSize;
+      });
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({ title: title, price: price, color: selectedColor, size: selectedSize, qty: 1 });
+      }
+
+      saveCart();
+      updateCartUI();
+      showToast();
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      var itemsContainer = document.getElementById('cart-items');
+      var cartCount = document.getElementById('cart-count');
+      var subTotalElem = document.getElementById('sub-total');
+      var discountRow = document.getElementById('discount-row');
+      var discountAmountElem = document.getElementById('discount-amount');
+      var shippingCostElem = document.getElementById('shipping-cost');
+      var cartTotalElem = document.getElementById('cart-total');
+      var progressFill = document.getElementById('shipping-progress');
+      var freeShippingText = document.getElementById('free-shipping-text');
+
+      var totalItemsCount = 0;
+      var itemsSubtotal = 0;
+
+      itemsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:15px 0;">السلة فارغة حالياً</p>';
+        cartCount.innerText = '0';
+        subTotalElem.innerText = '0 ج.م';
+        discountRow.style.display = 'none';
+        shippingCostElem.innerText = '0 ج.م';
+        cartTotalElem.innerText = '0 ج.م';
+        progressFill.style.width = '0%';
+        freeShippingText.innerHTML = 'أضف منتجات بقيمة 1500 ج.م للحصول على شحن مجاني';
+        return;
+      }
+
+      for (var i = 0; i < cart.length; i++) {
+        var item = cart[i];
+        itemsSubtotal += (item.price * item.qty);
+        totalItemsCount += item.qty;
+
+        itemsContainer.innerHTML += 
+          '<div class="cart-item">' +
+            '<div class="item-details">' +
+              '<h4>' + item.title + '</h4>' +
+              '<p>لون: ' + item.color + ' | مقاس: ' + item.size + '</p>' +
+              '<div class="item-price">' + (item.price * item.qty) + ' ج.م</div>' +
+              '<div class="qty-controls">' +
+                '<button class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button>' +
+                '<span class="qty-num">' + item.qty + '</span>' +
+                '<button class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<button class="remove-item" onclick="changeQty(' + i + ', -' + item.qty + ')">🗑️</button>' +
+          '</div>';
+      }
+
+      cartCount.innerText = totalItemsCount;
+
+      // حساب الخصم إذا تم إدخال كود RIVO10
+      var promoInput = document.getElementById('promo-code').value.trim().toUpperCase();
+      var discountAmount = 0;
+      if (promoInput === 'RIVO10') {
+        discountAmount = itemsSubtotal * 0.10; // خصم 10%
+        discountRow.style.display = 'flex';
+        discountAmountElem.innerText = '-' + Math.round(discountAmount) + ' ج.م';
+      } else {
+        discountRow.style.display = 'none';
+      }
+
+      var subAfterDiscount = itemsSubtotal - discountAmount;
+
+      var selectedCity = document.getElementById('cust-city').value;
+      var shippingCost = SHIPPING_RATES[selectedCity] || 0;
+
+      if (subAfterDiscount >= FREE_SHIPPING_LIMIT) {
+        shippingCost = 0;
+        progressFill.style.width = '100%';
+        freeShippingText.innerHTML = '🎉 مبروك! حصلت على شحن مجاني';
+      } else {
+        var pct = (subAfterDiscount / FREE_SHIPPING_LIMIT) * 100;
+        if(pct > 100) pct = 100;
+        progressFill.style.width = pct + '%';
+        freeShippingText.innerHTML = 'باقي ' + Math.round(FREE_SHIPPING_LIMIT - subAfterDiscount) + ' ج.م للحصول على شحن مجاني';
+      }
+
+      var grandTotal = subAfterDiscount + shippingCost;
+
+      subTotalElem.innerText = itemsSubtotal + ' ج.م';
+      shippingCostElem.innerText = selectedCity ? (shippingCost === 0 ? 'مجاني 🎉' : shippingCost + ' ج.م') : 'اختر المحافظة';
+      cartTotalElem.innerText = Math.round(grandTotal) + ' ج.م';
+    }
+
+    function filterCategory(category, btn) {
+      currentCategory = category;
+      var buttons = document.querySelectorAll('.cat-btn');
+      for (var i = 0; i < buttons.length; i++) { buttons[i].classList.remove('active'); }
+      btn.classList.add('active');
+      filterProducts();
+    }
+
+    function filterProducts() {
+      var query = document.getElementById('search-box').value.toLowerCase().trim();
+      var cards = document.querySelectorAll('.product-card');
+
+      for (var j = 0; j < cards.length; j++) {
+        var card = cards[j];
+        var catMatch = (currentCategory === 'all' || card.getAttribute('data-cat') === currentCategory);
+        var nameMatch = card.getAttribute('data-name').toLowerCase().indexOf(query) > -1;
+
+        if (catMatch && nameMatch) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      }
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert('يرجى إضافة منتجات للسلة أولاً');
+        return;
+      }
+
+      var name = document.getElementById('cust-name').value.trim();
+      var phone = document.getElementById('cust-phone').value.trim();
+      var city = document.getElementById('cust-city').value;
+      var district = document.getElementById('cust-district').value.trim();
+      var street = document.getElementById('cust-street').value.trim();
+      var building = document.getElementById('cust-building').value.trim();
+      var landmark = document.getElementById('cust-landmark').value.trim();
+      var promo = document.getElementById('promo-code').value.trim();
+      var notes = document.getElementById('cust-notes').value.trim();
+
+      var payRadio = document.querySelector('input[name="pay_method"]:checked');
+      var payMethod = payRadio ? payRadio.value : "كاش عند الاستلام";
+
+      if (!name || !phone || !city || !district || !street || !building) {
+        alert('يرجى ملء جميع بيانات العنوان التفصيلية لتأكيد الطلب');
+        return;
+      }
+
+      var itemsSubtotal = 0;
+      for (var k = 0; k < cart.length; k++) {
+        itemsSubtotal += (cart[k].price * cart[k].qty);
+      }
+
+      var discountAmount = (promo.toUpperCase() === 'RIVO10') ? itemsSubtotal * 0.10 : 0;
+      var subAfterDiscount = itemsSubtotal - discountAmount;
+      var shippingCost = subAfterDiscount >= FREE_SHIPPING_LIMIT ? 0 : (SHIPPING_RATES[city] || 0);
+      var grandTotal = subAfterDiscount + shippingCost;
+
+      var message = "*طلب شراء جديد من RIVO 🛍️*\n";
+      message += "-----------------------------------\n";
+      message += "*الاسم:* " + name + "\n";
+      message += "*الموبايل:* " + phone + "\n";
+      message += "*طريقة الدفع:* " + payMethod + "\n";
+      message += "*المحافظة:* " + city + "\n";
+      message += "*المنطقة / الحي:* " + district + "\n";
+      message += "*الشارع:* " + street + "\n";
+      message += "*رقم العمارة / الشقة:* " + building + "\n";
+      if (landmark) message += "*علامة مميزة:* " + landmark + "\n";
+      if (promo) message += "*كود الخصم:* " + promo + "\n";
+      if (notes) message += "*ملاحظات للمندوب:* " + notes + "\n";
+      message += "-----------------------------------\n";
+      message += "*الطلبات:*\n";
+
+      for (var m = 0; m < cart.length; m++) {
+        var item = cart[m];
+        message += (m + 1) + ". *" + item.title + "*\n   • اللون: " + item.color + "\n   • المقاس: " + item.size + "\n   • الكمية: " + item.qty + "\n   • السعر: " + (item.price * item.qty) + " ج.م\n";
+      }
+
+      message += "-----------------------------------\n";
+      message += "*إجمالي المنتجات:* " + itemsSubtotal + " ج.م\n";
+      if(discountAmount > 0) message += "*الخصم:* -" + Math.round(discountAmount) + " ج.م\n";
+      message += "*مصاريف الشحن (" + city + "):* " + (shippingCost === 0 ? "مجاني 🎉" : shippingCost + " ج.م") + "\n";
+      message += "*الإجمالي الكلي:* " + Math.round(grandTotal) + " ج.م";
+
+      window.open("https://wa.me/" + PHONE_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
+    }
+
+    var inputs = document.querySelectorAll('.form-input');
+    for (var n = 0; n < inputs.length; n++) {
+      inputs[n].addEventListener('focus', function() {
+        var element = this;
+        setTimeout(function() {
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
+      });
+    }
+  </script>
+</body>
+</html>
